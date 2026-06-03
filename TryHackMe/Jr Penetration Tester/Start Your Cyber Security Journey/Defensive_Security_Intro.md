@@ -1,4 +1,3 @@
-
 # Defensive Security Notes
 
 A simple reference for anyone learning Defensive Security on GitHub.
@@ -17,7 +16,7 @@ It has two main goals:
 Defensive Security is usually handled by the **Blue Team**, while Offensive Security is handled by **Red Teams** and penetration testers.
 
 <p align="center">
-  <img src="images/soc-team.png" width="750" alt="Security Operations Center Team">
+  <img src="../Images/Screenshot%202026-06-03%20223919.png" width="750" alt="Security Operations Center Team">
 </p>
 
 ---
@@ -56,14 +55,14 @@ It controls:
 An **Intrusion Prevention System (IPS)** detects and blocks intrusion attempts before they reach the protected system.
 
 <p align="center">
-  <img src="images/traffic-filtering.png" width="650" alt="Network Traffic Filtering">
+  <img src="../Images/Screenshot%202026-06-03%20224745.png" width="650" alt="Network Traffic Filtering">
 </p>
 
 ---
 
 ## 4. Security Operations Center - SOC
 
-A **Security Operations Center (SOC)** is a team of IT security professionals responsible for monitoring, preventing, detecting, investigating, and responding to threats inside a company’s network and systems.
+A **Security Operations Center (SOC)** is a team of IT security professionals responsible for monitoring, preventing, detecting, investigating, and responding to threats inside a company's network and systems.
 
 SOC analysts investigate:
 
@@ -149,7 +148,7 @@ The four main phases are:
    - Write reports, share lessons learned, and improve defenses.
 
 <p align="center">
-  <img src="images/incident-response.png" width="800" alt="Incident Response Process">
+  <img src="../Images/Screenshot%202026-06-03%20224752.png" width="800" alt="Incident Response Process">
 </p>
 
 ---
@@ -170,7 +169,7 @@ Common malware types include:
   - Malware that encrypts files and demands payment to restore access.
 
 <p align="center">
-  <img src="images/malware-analysis.png" width="750" alt="Malware Analysis">
+  <img src="../Images/Screenshot%202026-06-03%20224800.png" width="750" alt="Malware Analysis">
 </p>
 
 ---
@@ -218,7 +217,7 @@ A SIEM collects:
 It helps SOC analysts perform near real-time monitoring and investigation.
 
 <p align="center">
-  <img src="images/siem-alerts.png" width="750" alt="SIEM Alerts Dashboard">
+  <img src="../Images/Screenshot%202026-06-03%20224809.png" width="750" alt="SIEM Alerts Dashboard">
 </p>
 
 ---
@@ -274,4 +273,3 @@ For example:
 - Malware Analysis helps understand malicious software.
 - Static Analysis does not run malware.
 - Dynamic Analysis runs malware safely in a controlled environment.
-```
