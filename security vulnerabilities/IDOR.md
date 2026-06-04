@@ -1,16 +1,16 @@
-# Insecure Direct Object Reference (IDOR) - Summary
+# Insecure Direct Object Reference (IDOR)
 
 ## Overview
 
 Insecure Direct Object Reference (IDOR) is an access control vulnerability that occurs when an application exposes a direct reference to an internal object, such as a user ID, file name, account number, or database record, without properly checking whether the current user is authorized to access it.
 
-IDOR is commonly linked to **horizontal privilege escalation**, where one user accesses another user's data, but it can also lead to **vertical privilege escalation**, where a normal user gains access to admin-level functionality.
+IDOR is commonly related to horizontal privilege escalation, where one user accesses another user's data. It can also lead to vertical privilege escalation, where a normal user gains access to admin-level functionality.
 
 ---
 
 ## How IDOR Works
 
-A typical IDOR issue happens when an application uses user-controlled input to retrieve sensitive data.
+A typical IDOR vulnerability happens when an application uses user-controlled input to access sensitive data.
 
 Example:
 
@@ -24,9 +24,9 @@ If a user changes the ID:
 https://example.com/account?id=222222
 ```
 
-and the application shows another user's account data, then the application is vulnerable to IDOR.
+and the application displays another user's account information, then the application is vulnerable to IDOR.
 
-The problem is not the existence of object IDs. The real issue is that the server does not verify whether the logged-in user is allowed to access the requested object.
+The issue is not the existence of object IDs. The real problem is that the server does not verify whether the logged-in user is allowed to access the requested object.
 
 ---
 
@@ -34,26 +34,27 @@ The problem is not the existence of object IDs. The real issue is that the serve
 
 ### 1. GET-Based IDOR
 
-Occurs when attackers manipulate parameters in URLs.
+GET-based IDOR occurs when attackers manipulate parameters in URLs.
 
-Examples:
+Example:
 
 ```text
-/user?id=123
-/user?id=124
+https://example.com/user?id=123
+https://example.com/user?id=124
 ```
 
-Common forms include:
+Common examples include:
 
 - Numeric ID manipulation
 - Username manipulation
-- File or resource path manipulation
+- File path manipulation
+- Resource identifier manipulation
 
 ---
 
 ### 2. POST-Based IDOR
 
-Occurs when attackers modify form fields or request body parameters.
+POST-based IDOR occurs when attackers modify form fields or request body parameters.
 
 Example:
 
@@ -64,19 +65,26 @@ Example:
 }
 ```
 
-An attacker may change values such as `user_id`, `role`, or hidden fields to access or modify unauthorized data.
+An attacker may change values such as `user_id`, `role`, or hidden form fields to access or modify unauthorized data.
 
 ---
 
 ### 3. Cookie-Based IDOR
 
-Occurs when attackers manipulate cookies or session-related values to impersonate another user or access restricted areas.
+Cookie-based IDOR occurs when attackers manipulate cookies or session-related values to impersonate another user or access restricted areas.
+
+Examples include modifying:
+
+- User IDs
+- Session tokens
+- Roles
+- Privilege values
 
 ---
 
 ### 4. API-Based IDOR
 
-Common in REST APIs where attackers modify endpoint parameters, headers, or object IDs.
+API-based IDOR is common in REST APIs where attackers manipulate endpoint parameters, headers, or object IDs.
 
 Example:
 
@@ -85,17 +93,19 @@ Example:
 /api/users/124/orders
 ```
 
+If the server does not verify ownership, an attacker may access another user's data.
+
 ---
 
 ### 5. Database-Based IDOR
 
-Occurs when database identifiers or query parameters can be manipulated to access, modify, or delete unauthorized records.
+Database-based IDOR happens when attackers manipulate database identifiers or query parameters to access, modify, or delete records they are not authorized to manage.
 
 ---
 
 ### 6. Session-Based IDOR
 
-Occurs when attackers manipulate session IDs, tokens, or session variables to gain unauthorized access.
+Session-based IDOR occurs when attackers manipulate session IDs, tokens, or session variables to gain unauthorized access or privileges within an application.
 
 ---
 
@@ -115,9 +125,9 @@ Useful methods include:
 
 ## Finding IDOR in Encoded IDs
 
-Sometimes IDs are encoded using formats such as Base64.
+Sometimes applications encode IDs using formats such as Base64.
 
-Example workflow:
+Example process:
 
 1. Find an encoded ID.
 2. Decode it.
@@ -126,7 +136,7 @@ Example workflow:
 5. Send the request again.
 6. Check whether unauthorized access is possible.
 
-Base64 encoding is not encryption and can often be easily reversed.
+Base64 encoding is not encryption. It can usually be decoded easily.
 
 ---
 
@@ -140,23 +150,29 @@ Example:
 123 -> 202cb962ac59075b964b07152d234b70
 ```
 
-If the hash is predictable or based on weak algorithms such as MD5, attackers may be able to reverse or guess the original value.
+If the hash is predictable or based on weak algorithms such as MD5, attackers may be able to guess or reverse the original value.
 
 ---
 
 ## Finding IDOR in Unpredictable IDs
 
-If IDs are not easily decoded or guessed, create two separate accounts and compare requests.
+If IDs are not easy to decode or guess, create two different accounts and compare their requests.
 
-Test by replacing the object ID from Account A with the object ID from Account B.
+Testing method:
 
-If Account A can access Account B's data, the application is vulnerable.
+1. Create Account A.
+2. Create Account B.
+3. Capture a request from Account A.
+4. Replace Account A's object ID with Account B's object ID.
+5. Send the request again.
+
+If Account A can access Account B's data, the application is vulnerable to IDOR.
 
 ---
 
 ## Impact of IDOR
 
-IDOR can affect the three main areas of information security:
+IDOR can affect confidentiality, integrity, and availability.
 
 ### Confidentiality
 
@@ -187,7 +203,7 @@ Example:
 /delete?file=report.pdf
 ```
 
-If authorization is missing, changing the filename could delete another user's file.
+If authorization is missing, changing the filename could allow an attacker to delete another user's file.
 
 ---
 
@@ -197,7 +213,12 @@ If authorization is missing, changing the filename could delete another user's f
 
 Always verify on the server side that the authenticated user has permission to access or modify the requested object.
 
-Access control should never depend only on hidden fields, client-side checks, or obscured IDs.
+Access control should not depend only on:
+
+- Hidden fields
+- Client-side checks
+- Obscured IDs
+- Frontend restrictions
 
 ---
 
@@ -232,7 +253,7 @@ Stronger example:
 /user/f492325c-ae75-4335-a2a6-1a716b723f2a
 ```
 
-Random IDs do not fix broken access control, but they make enumeration harder.
+Random IDs and GUIDs make enumeration harder, but they do not replace proper access control.
 
 ---
 
@@ -267,16 +288,24 @@ Validation should be performed on the server side.
 - OWASP ZAP
 - Browser Developer Tools
 - Base64 Decode/Encode tools
-- Hash identification and cracking tools
+- Hash identification tools
 - Two-account manual testing
+
+---
+
+## Source
+
+This summary is based on the following article:
+
+[All About Insecure Direct Object Reference (IDOR)](https://medium.com/@insightfulrohit/all-about-insecure-direct-object-reference-idor-666cad6a94f0)
 
 ---
 
 ## References
 
+- [Original Medium Article](https://medium.com/@insightfulrohit/all-about-insecure-direct-object-reference-idor-666cad6a94f0)
 - OWASP Access Control Guidelines
 - TryHackMe IDOR Examples
 - HackerOne Public Reports
 - Varonis Security Articles
-- Medium Security Writeups
 ```
