@@ -1,0 +1,43 @@
+<svg viewBox="0 0 760 560" xmlns="http://www.w3.org/2000/svg" font-family="Arial, Helvetica, sans-serif">
+  <rect width="760" height="560" fill="#ffffff"/>
+
+  <!-- Layer 7: TTPs (top, smallest) -->
+  <polygon points="340,20 420,20 450,85 310,85" fill="#c0392b"/>
+  <text x="380" y="58" font-size="16" fill="#ffffff" text-anchor="middle" font-weight="bold">TTPs</text>
+
+  <!-- Layer 6: Tools -->
+  <polygon points="310,85 450,85 480,150 280,150" fill="#e67e22"/>
+  <text x="380" y="123" font-size="16" fill="#ffffff" text-anchor="middle" font-weight="bold">Tools</text>
+
+  <!-- Layer 5: Network Artifacts -->
+  <polygon points="280,150 480,150 510,215 250,215" fill="#f1c40f"/>
+  <text x="380" y="188" font-size="16" fill="#333333" text-anchor="middle" font-weight="bold">Network Artifacts</text>
+
+  <!-- Layer 4: Host Artifacts -->
+  <polygon points="250,215 510,215 540,280 220,280" fill="#f4d03f"/>
+  <text x="380" y="253" font-size="16" fill="#333333" text-anchor="middle" font-weight="bold">Host Artifacts</text>
+
+  <!-- Layer 3: Domain Names -->
+  <polygon points="220,280 540,280 570,345 190,345" fill="#52be80"/>
+  <text x="380" y="318" font-size="16" fill="#ffffff" text-anchor="middle" font-weight="bold">Domain Names</text>
+
+  <!-- Layer 2: IP Addresses -->
+  <polygon points="190,345 570,345 600,410 160,410" fill="#27ae60"/>
+  <text x="380" y="383" font-size="16" fill="#ffffff" text-anchor="middle" font-weight="bold">IP Addresses</text>
+
+  <!-- Layer 1: Hash Values (base, largest) -->
+  <polygon points="160,410 600,410 630,475 130,475" fill="#1e8449"/>
+  <text x="380" y="448" font-size="16" fill="#ffffff" text-anchor="middle" font-weight="bold">Hash Values</text>
+
+  <!-- Side labels -->
+  <text x="660" y="55" font-size="13" fill="#555555">Tough to change</text>
+  <text x="660" y="445" font-size="13" fill="#555555">Trivial to change</text>
+  <line x1="650" y1="40" x2="650" y2="470" stroke="#999999" stroke-width="2" marker-end="url(#arrow)"/>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="5" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 Z" fill="#999999"/>
+    </marker>
+  </defs>
+
+  <text x="380" y="510" font-size="14" fill="#555555" text-anchor="middle">Pyramid of Pain (concept by David J. Bianco, 2013)</text>
+</svg>
